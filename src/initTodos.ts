@@ -9,14 +9,16 @@ export const initTodos: Todo[] = [
     priority: 1,
     deadline: new Date(), // 日付はユーザーが初めて開いた日
     icon: "house",
+    memo: "ページの下部にタスクを追加する場所があります",
   },
   {
     id: uuid(),
-    name: "明日のタスクも設定してみる",
+    name: "明日のタスクも追加してみる",
     isDone: false,
     priority: 2,
     deadline: new Date(),
     icon: "book",
+    memo: "カレンダーの日付けをクリックするとその日のタスクを追加することができます",
   },
   {
     id: uuid(),
@@ -25,5 +27,6 @@ export const initTodos: Todo[] = [
     priority: 3,
     deadline: null, // このTodoには期限を設定しない
     icon: "dumbbell",
+    memo: "完了済みのタスクをまとめて削除するか，個別にタスクの右端から削除することができます",
   },
 ];

@@ -47,6 +47,13 @@ const TodoItem = (props: Props) => {
             {todo.name}
           </span>
         </label>
+
+        {todo.memo && (
+          <p className="w-full whitespace-pre-wrap text-sm text-slate-500">
+            {todo.memo}
+          </p>
+        )}
+
         <span
           aria-label={`優先度: ${todo.priority}`}
           className="tracking-tighter text-orange-400"

@@ -25,6 +25,7 @@ type StoredTodo = {
   priority: number;
   deadline: string | null;
   icon: TodoIconName;
+  memo?: string | null;
 };
 
 const loadTodos = (): Todo[] => {
@@ -42,6 +43,8 @@ const loadTodos = (): Todo[] => {
       deadline: todo.deadline === null ? null : new Date(todo.deadline),
       // アイコンが不正な値の場合はデフォルトのアイコンに置き換える
       icon: isTodoIconName(icon) ? icon : defaultTodoIcon,
+      // メモを初期化
+      memo: todo.memo === null || todo.memo === undefined ? "" : todo.memo,
     };
   });
 };
@@ -63,6 +66,7 @@ const App = () => {
   const [newTodoIcon, setNewTodoIcon] =
     useState<TodoIconName>(defaultTodoIcon);
   const [isNameTouched, setIsNameTouched] = useState(false);
+  const [newTodoMemo, setNewTodoMemo] = useState("");
 
   // タスクの数を計算する
   const uncompletedCount = todos.filter(
@@ -81,6 +85,10 @@ const App = () => {
   const updateNewTodoName = (e: ChangeEvent<HTMLInputElement>) => {
     setNewTodoName(e.target.value);
     setIsNameTouched(true);
+  };
+
+  const updateNewTodoMemo = (e: ChangeEvent<HTMLInputElement>) => {
+    setNewTodoMemo(e.target.value);
   };
 
   const updateNewTodoPriority = (e: ChangeEvent<HTMLInputElement>) => {
@@ -112,12 +120,14 @@ const App = () => {
       priority: newTodoPriority,
       deadline: newTodoDeadline,
       icon: newTodoIcon,
+      memo: newTodoMemo.trim(),
     };
     setTodos((currentTodos) => [...currentTodos, newTodo]);
     setNewTodoName("");
     setNewTodoPriority(3);
     setNewTodoDeadline(null);
     setNewTodoIcon(defaultTodoIcon);
+    setNewTodoMemo("");
     setIsNameTouched(false);
   };
 
@@ -291,9 +301,9 @@ const App = () => {
             期限
           </label>
           <input
-            type="datetime-local"
             id="deadline"
             name="deadline"
+            type="datetime-local"
             value={
               newTodoDeadline
                 ? dayjs(newTodoDeadline).format("YYYY-MM-DDTHH:mm:ss")
@@ -301,6 +311,20 @@ const App = () => {
             }
             onChange={updateDeadline}
             className="max-w-full min-w-0 rounded-md border border-gray-300 px-2 py-0.5"
+          />
+        </div>
+
+        <div className="flex items-start space-x-2">
+          <label className="mt-2 shrink-0 font-bold" htmlFor="memo">
+            メモ
+          </label>
+          <input
+            id="memo"
+            name="memo"
+            value={newTodoMemo}
+            onChange={updateNewTodoMemo}
+            className="min-w-0 grow resize-y rounded-md border border-gray-300 px-2 py-1"
+            placeholder="メモを入力してください"
           />
         </div>
 
