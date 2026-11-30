@@ -10,4 +10,5 @@ export type Todo = {
   priority: number;
   deadline: Date | null;
   icon: TodoIconName;
+  memo: string;
 };
